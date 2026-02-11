@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Sikemi ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff4e50, #ff758c);
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 80px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .yes-btn, .no-btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            transition: 0.3s ease;
+        }
+
+        .yes-btn {
+            background-color: white;
+            color: #ff4e50;
+            font-weight: bold;
+        }
+
+        .no-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            position: absolute;
+        }
+
+        .celebration {
+            display: none;
+            font-size: 2rem;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Sikemi ❤️</h1>
+    <p>
+        From the moment I met you, my world became brighter.  
+        You make my heart smile every single day. 💕  
+        <br><br>
+        Will you be my Valentine?
+    </p>
+
+    <button class="yes-btn" id="yesBtn">Yes ❤️</button>
+    <button class="no-btn" id="noBtn">No 💔</button>
+
+    <div class="celebration" id="celebration">
+        🎉 Yaaay Sikemi said YES! ❤️💍  
+        <br>Forever starts now 💖
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const celebration = document.getElementById("celebration");
+
+    let yesSize = 1;
+
+    // Move No button + Grow Yes button
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        yesSize += 0.15;
+        yesBtn.style.transform = "scale(" + yesSize + ")";
+    });
+
+    // When Yes is clicked
+    yesBtn.addEventListener("click", function() {
+        celebration.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
